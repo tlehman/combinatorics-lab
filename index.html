@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counting Applet</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <nav class="toolbar" aria-label="Project">
+    <span class="brand">Counting Applet</span>
+    <details class="menu" id="project-menu">
+      <summary>Project</summary>
+      <div class="menu-items">
+        <button id="project-export" title="Save the whole project, with its history and annotations, to a file">Export…</button>
+        <button id="project-import" title="Open a project file. It replaces the current project.">Import…</button>
+        <hr>
+        <button id="project-clear" class="danger" title="Start over, and forget the project saved in this browser">Clear project…</button>
+      </div>
+    </details>
+    <input id="project-file" type="file" accept=".json,application/json" hidden>
+  </nav>
+  <header>
+    <div class="title">
+      <h1 id="mode-name"></h1>
+      <p id="intro"></p>
+    </div>
+    <div class="badges">
+      <div class="badge total">Total <b id="total">0</b></div>
+      <button class="badge count" id="count-reset" title="Click arrangements, or drag a box around them, to count them. Click here to reset.">Count <b id="count">0</b></button>
+    </div>
+  </header>
+
+  <section id="controls" class="controls">
+    <div class="toggles">
+      <button id="btn-rep" class="toggle" aria-pressed="true">
+        <span class="t-label">Repetition</span><span class="t-state"></span>
+      </button>
+      <button id="btn-order" class="toggle" aria-pressed="true">
+        <span class="t-label">Order matters</span><span class="t-state"></span>
+      </button>
+      <button id="btn-formula" class="toggle" aria-pressed="false" aria-controls="formula-box">
+        <span class="t-label">Show formula</span><span class="t-state"></span>
+      </button>
+    </div>
+
+    <div class="params">
+      <label class="param n">
+        <span class="p-name"><i>n</i> = <b id="n-val">4</b></span>
+        <input id="n" type="range" min="1" max="4" value="4">
+        <span class="p-hint">items to choose from</span>
+      </label>
+      <label class="param r">
+        <span class="p-name"><i>r</i> = <b id="r-val">3</b></span>
+        <input id="r" type="range" min="1" max="3" value="3">
+        <span class="p-hint">slots to fill</span>
+      </label>
+    </div>
+
+    <div class="pool">
+      <label for="items">Items</label>
+      <input id="items" type="text" value="A, B, C, D" spellcheck="false" autocomplete="off">
+      <div id="chips" class="chips" aria-hidden="true"></div>
+    </div>
+
+    <div id="formula-box" class="formula">
+      <div id="formula" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <main id="workspace" aria-label="Workspace">
+    <div id="grid"></div>
+    <div id="tree" hidden></div>
+    <div id="stage3d" hidden></div>
+    <div class="modes" role="group" aria-label="View">
+      <button id="mode-own" aria-pressed="true" title="The arrangements you wrote yourself">Your list</button>
+      <button id="mode-grid" aria-pressed="false" title="Every arrangement, generated from the items and the rules">List</button>
+      <button id="mode-tree" aria-pressed="false">Tree</button>
+      <button id="mode-space" aria-pressed="false">Lattice</button>
+    </div>
+    <input id="own-text" type="text" placeholder="Type an arrangement, then press Enter" maxlength="40" spellcheck="false" autocomplete="off" aria-label="Write an arrangement">
+    <div class="views">
+      <button id="view-3d">3D view</button>
+      <button id="view-flat">Flatten slot 3</button>
+      <button id="view-reset" title="Put every arrangement back where it started">Reset positions</button>
+    </div>
+  </main>
+
+  <section class="timeline" aria-label="Time">
+    <div class="transport">
+      <button id="play">Play</button>
+      <button id="order" title="The order the tree animation visits its branches. Click to switch.">Depth first</button>
+    </div>
+    <input id="time" type="range" min="0" max="64" value="64" aria-label="Arrangements counted so far">
+    <div id="time-text"></div>
+  </section>
+
+  <footer>
+    <div id="status"></div>
+    <label class="view">Text size <input id="size" type="range" min="9" max="44" value="20"></label>
+  </footer>
+
+  <aside class="side">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>History</h2>
+        <button id="undo" title="Undo (Ctrl or Cmd + Z)">Undo</button>
+        <button id="redo" title="Redo (Shift + Ctrl or Cmd + Z)">Redo</button>
+      </div>
+      <div id="history" aria-label="Every state so far. Click one to go back to it."></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Annotations</h2></div>
+      <form id="note-form">
+        <input id="note-text" type="text" placeholder="Name the counted arrangements" autocomplete="off">
+        <button id="note-add">Add</button>
+      </form>
+      <p id="note-hint"></p>
+      <div id="notes"></div>
+    </section>
+  </aside>
+
+  <script type="module" src="./app.ts"></script>
+</body>
+</html>
